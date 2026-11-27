@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #172033; }
+    .container { width: min(92%, 650px); margin: 45px auto; }
+    .panel { background: white; padding: 28px; border-radius: 16px; box-shadow: 0 10px 35px #17203312; }
+    h1 { text-align: center; margin-top: 0; color: #2563eb; }
+    p.subtitle { text-align: center; color: #64748b; margin-bottom: 25px; }
+    label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+    button { width: 100%; border: 0; margin-top: 22px; padding: 13px; border-radius: 8px; color: white; background: #2563eb; font-size: 16px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .result { margin-top: 24px; border-left: 5px solid #22c55e; background: #f0fdf4; padding: 18px; border-radius: 10px; }
+    .result h2 { margin-top: 0; color: #15803d; }
+    .result p { margin: 9px 0; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="panel">
+      <h1>Student Information</h1>
+      <p class="subtitle">Enter details below and display the student record.</p>
+      <form method="POST">
+        <label for="name">Student Name</label>
+        <input id="name" name="name" required placeholder="e.g. Rahul Patel">
+        <label for="roll">Roll Number</label>
+        <input id="roll" name="roll" required placeholder="e.g. 101">
+        <label for="course">Class / Course</label>
+        <input id="course" name="course" required placeholder="e.g. BCA">
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" min="1" required placeholder="e.g. 18">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="e.g. student@example.com">
+        <button type="submit">Submit Student Details</button>
+      </form>
+
+      {% if student %}
+      <section class="result">
+        <h2>Student Record</h2>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Roll Number:</strong> {{ student.roll }}</p>
+        <p><strong>Class / Course:</strong> {{ student.course }}</p>
+        <p><strong>Age:</strong> {{ student.age }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+      </section>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
